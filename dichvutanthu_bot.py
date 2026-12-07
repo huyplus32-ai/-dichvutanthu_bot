@@ -22,7 +22,7 @@ BANK_OWNER = os.getenv('PHUNG CONG HUY', '')
 DB = os.getenv('DB_PATH', 'shop.db')
 API = f'https://api.telegram.org/bot{TOKEN}/'
 SUPPORT_GROUP_URL = 'https://t.me/+eFN-i87brRo2NDU1'
-SEPAY_WEBHOOK_KEY = os.getenv('SEPAY_WEBHOOK_KEY', '')
+SEPAY_WEBHOOK_KEY = os.getenv('whsec_4hDfdJCmXF062QKe7uXMjHIfJXRN86fQ', '')
 WEBHOOK_APP = Flask(__name__)
 
 
