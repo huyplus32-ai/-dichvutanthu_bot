@@ -326,7 +326,6 @@ def balance(uid):
 
 def menu(chat, uid, first_name=''):
     # Use Telegram's first name only; escape it before HTML rendering.
-    show_keyboard(chat)
     greeting = f'Ch\u00e0o m\u1eebng {first_name or "b\u1ea1n"} \u0111\u1ebfn v\u1edbi SHOP ACC T\u00c2N TH\u1ee6!'
     send(chat, f'\U0001f3ae {greeting}\n\n'
          f'\U0001f194 UserID: {uid} (d\u00f9ng l\u00e0m c\u00fa ph\u00e1p n\u1ea1p ti\u1ec1n)\n\n'
