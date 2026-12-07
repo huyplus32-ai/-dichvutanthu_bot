@@ -14,7 +14,7 @@ from flask import Flask, request, jsonify
 from datetime import datetime, timezone, timedelta
 import cairosvg
 from urllib.parse import urlencode
-
+WEBHOOK_APP = Flask(__name__)
 TOKEN = os.environ['BOT_TOKEN']
 ADMIN_ID = int(os.environ['ADMIN_ID'])
 BANK_ACCOUNT = os.getenv('BANK_ACCOUNT', '')
