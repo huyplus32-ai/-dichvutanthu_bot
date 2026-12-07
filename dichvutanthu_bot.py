@@ -1369,7 +1369,7 @@ def prepare_broadcast(chat, uid, text, photo_file_id=None):
              'Ho\u1eb7c g\u1eedi \u1ea3nh v\u1edbi ch\u00fa th\u00edch b\u1eaft \u0111\u1ea7u b\u1eb1ng /thongbao.\n'
              'G\u00f5 /huythongbao \u0111\u1ec3 h\u1ee7y.')
         return
-    if len(content) > (900 ifphoto_file_id else 2000):
+    if len(content) > (900 if photo_file_id else 2000):
         send(chat, '\u274c N\u1ed9i dung qu\u00e1 d\u00e0i. \u1ea2nh t\u1ed1i \u0111a 900 k\u00fd t\u1ef1, ch\u1eef t\u1ed1i \u0111a 2.000 k\u00fd t\u1ef1.')
         return
     with db() as c:
