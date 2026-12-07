@@ -1395,7 +1395,7 @@ def prepare_broadcast(chat, uid, text, photo_file_id=None):
 
 def handle_broadcast_photo(chat, uid, message):
     # Accept caption command or an image after the command.
-          if uid != ADMIN_ID or chat != ADMIN_ID:
+    if uid != ADMIN_ID or chat != ADMIN_ID:
       return
   photos = message.get('photo') or []
     if not photos:
