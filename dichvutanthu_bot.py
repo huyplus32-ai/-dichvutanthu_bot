@@ -18,6 +18,7 @@ WEBHOOK_APP = Flask(__name__)
 TOKEN = os.environ['BOT_TOKEN']
 API = f'https://api.telegram.org/bot{TOKEN}/'
 ADMIN_ID = int(os.environ['ADMIN_ID'])
+SUPPORT_GROUP_URL = 'https://t.me/khuyenmai100knha'
 BANK_ACCOUNT = os.getenv('BANK_ACCOUNT', '')
 BANK_OWNER = os.getenv('BANK_OWNER', '')
 DB = os.getenv('DB_PATH', '/app/data/shop.db')
