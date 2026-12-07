@@ -15,15 +15,12 @@ from datetime import datetime, timezone, timedelta
 import cairosvg
 from urllib.parse import urlencode
 
-TOKEN = os.environ['9133688545:AAFLNK8k2BmyTU2rjFhG_LG8oZsp_a2xU0Q']
-ADMIN_ID = int(os.environ['8339705536'])
-BANK_ACCOUNT = os.getenv('39790028888', '')
-BANK_OWNER = os.getenv('PHUNG CONG HUY', '')
-DB = os.getenv('DB_PATH', 'shop.db')
-API = f'https://api.telegram.org/bot{TOKEN}/'
-SUPPORT_GROUP_URL = 'https://t.me/+eFN-i87brRo2NDU1'
+TOKEN = os.environ['BOT_TOKEN']
+ADMIN_ID = int(os.environ['ADMIN_ID'])
+BANK_ACCOUNT = os.getenv('BANK_ACCOUNT', '')
+BANK_OWNER = os.getenv('BANK_OWNER', '')
+DB = os.getenv('DB_PATH', '/app/data/shop.db')
 SEPAY_WEBHOOK_KEY = os.getenv('SEPAY_WEBHOOK_KEY', '')
-WEBHOOK_APP = Flask(__name__)
 
 
 
