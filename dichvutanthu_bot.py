@@ -1391,13 +1391,12 @@ def prepare_broadcast(chat, uid, text, photo_file_id=None):
     else:
         send(chat, f'\U0001f4e2 XEM TR\u01af\u1edaC TH\u00d4NG B\u00c1O #{job_id}\n\n{content}\n\n'
              f'\U0001f465 D\u1ef1 ki\u1ebfn g\u1eedi \u0111\u1ebfn {audience} kh\u00e1ch. Ki\u1ec3m tra tr\u01b0\u1edbc khi x\u00e1c nh\u1eadn.', buttons)
-
-
+        
 def handle_broadcast_photo(chat, uid, message):
     # Accept caption command or an image after the command.
     if uid != ADMIN_ID or chat != ADMIN_ID:
-      return
-  photos = message.get('photo') or []
+        return
+    photos = message.get('photo') or []
     if not photos:
         return
     caption = (message.get('caption') or '').strip()
@@ -1411,8 +1410,19 @@ def handle_broadcast_photo(chat, uid, message):
     else:
         return
     prepare_broadcast(chat, uid, content, photos[-1]['file_id'])
-
-
+    if not photos:
+        return
+    caption = (message.get('caption') or '').strip()
+    command = caption.split(None, 1)[0].split('@', 1)[0] if caption else ''
+    with db() as c:
+        waiting = c.execute('SELECT 1 FROM broadcast_inputs WHERE admin_id=?', (uid,)).fetchone()
+    if command == '/thongbao':
+        content = caption.split(None, 1)[1].strip() if len(caption.split(None, 1)) > 1 else ''
+    elif waiting:
+        content = caption
+    else:
+        return
+    prepare_broadcast(chat, uid, content, photos[-1]['file_id']
 def process_broadcast(chat, uid, job_id, confirm):
     if uid != ADMIN_ID or chat != ADMIN_ID:
         send(chat, '\u274c Ch\u1ec9 admin \u0111\u01b0\u1ee3c s\u1eed d\u1ee5ng.')
@@ -1744,8 +1754,14 @@ def handle(chat, uid, text, message=None):
             send(chat, '\u2705 \u0110\u00e3 th\u00eam t\u00e0i kho\u1ea3n/m\u1eadt kh\u1ea9u.')
         except ValueError:
             send(chat, 'C\u00fa ph\u00e1p: /addcode ID | t\u00e0i_kho\u1ea3n:m\u1eadt_kh\u1ea9u')
-    elif text.startswith('/deleteproduct') and uid == ADMIN_ID:
-                try:
+        elif text.startswith('/deleteproduct') and uid == ADMIN_ID:
+        try:
+            parts = text.split()
+            if len(parts) != 2:
+                raise ValueError()
+            pid = int(parts[1])
+            if pid <= 0:
+                raise ValueError()
             parts = text.split()
             if len(parts) != 2:
                 raise ValueError()
