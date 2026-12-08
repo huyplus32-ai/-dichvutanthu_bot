@@ -1123,7 +1123,7 @@ def create_payment_qr(chat, uid, amount):
         'addInfo': transfer_memo,
         'accountName': BANK_OWNER,
     })
-    caption = (f'\U0001f451 QR N\u1ea0P TI\u1ec0N #{dep_id}\n\U0001f3e6 TpBank\n'
+    caption = (f'\U0001f451 QR N\u1ea0P TI\u1ec0N #{dep_id}\n\U0001f3e6 TPBank\n'
                f'\U0001f4b3 S\u1ed1 t\u00e0i kho\u1ea3n: {BANK_ACCOUNT}\n\U0001f464 Ch\u1ee7 t\u00e0i kho\u1ea3n: {BANK_OWNER}\n'
                f'\U0001f4b0 S\u1ed1 ti\u1ec1n: {amount:,}\u0111\n\U0001f4dd N\u1ed9i dung: {transfer_memo}\n\n'
                '\u26a0\ufe0f Ki\u1ec3m tra \u0111\u00fang ng\u01b0\u1eddi nh\u1eadn, s\u1ed1 ti\u1ec1n v\u00e0 n\u1ed9i dung trong \u1ee9ng d\u1ee5ng ng\u00e2n h\u00e0ng tr\u01b0\u1edbc khi chuy\u1ec3n.\n'
