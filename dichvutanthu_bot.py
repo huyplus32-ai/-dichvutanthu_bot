@@ -331,13 +331,13 @@ def menu(chat, uid, first_name=''):
     send(chat, f'\U0001f3ae {greeting}\n\n'
          f'\U0001f194 UserID: {uid} (d\u00f9ng l\u00e0m c\u00fa ph\u00e1p n\u1ea1p ti\u1ec1n)\n\n'
          f'\U0001f4b0 S\u1ed1 d\u01b0: {balance(uid):,} \u0111\n\n'
-         '\U0001f4ac H\u1ed7 tr\u1ee3 CSKH 24/7: @onyx_463\n'
+         '\U0001f4ac H\u1ed7 tr\u1ee3 CSKH 24/7: @tungvangluxy\n'
          '\U0001f6e1\ufe0f N\u1ea1p ti\u1ec1n \u0111\u01b0\u1ee3c admin ki\u1ec3m tra v\u00e0 x\u00e1c nh\u1eadn.', [
         [{'text': '\U0001f6cd\ufe0f S\u1ea3n ph\u1ea9m', 'callback_data': 'products'},
          {'text': '\U0001f4b3 N\u1ea1p ti\u1ec1n', 'callback_data': 'deposit'}],
         [{'text': '\U0001f4b0 C\u00e1 nh\u00e2n', 'callback_data': 'profile'},
          {'text': '\U0001f4dc L\u1ecbch s\u1eed', 'callback_data': 'history'}],
-        [{'text': '\U0001f4ac CSKH', 'url': 'https://t.me/onyx_463'},
+        [{'text': '\U0001f4ac CSKH', 'url': 'https://t.me/tungvangluxy'},
          {'text': '\U0001f4a1 H\u01b0\u1edbng d\u1eabn', 'callback_data': 'guide'}],
         [{'text': '\U0001f465 Nh\u00f3m h\u1ed7 tr\u1ee3', 'url': SUPPORT_GROUP_URL}],
         [{'text': '\U0001f6d2 NH\u1eacP CODE', 'callback_data': 'game_catalog'}],
@@ -524,7 +524,7 @@ def public_game_order_code(order_id, code=None):
 def game_order_action_buttons():
     return [
         [{'text': '\U0001f3e0 V\u1ec1 menu ch\xednh', 'callback_data': 'menu'}],
-        [{'text': '\U0001f4ac Li\xean h\u1ec7 CSKH', 'url': 'https://t.me/onyx_463'}],
+        [{'text': '\U0001f4ac Li\xean h\u1ec7 CSKH', 'url': 'https://t.me/tungvangluxy'}],
     ]
 
 
