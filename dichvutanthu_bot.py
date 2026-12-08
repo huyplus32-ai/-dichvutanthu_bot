@@ -1109,7 +1109,7 @@ def create_payment_qr(chat, uid, amount):
         send(chat, '\u26a0\ufe0f Admin ch\u01b0a c\u1ea5u h\u00ecnh SEPAY_WEBHOOK_KEY tr\u00ean Railway. Ch\u01b0a th\u1ec3 n\u1ea1p t\u1ef1 \u0111\u1ed9ng.')
         return
     if not BANK_ACCOUNT.isdigit() or not (6 <= len(BANK_ACCOUNT) <= 19):
-        send(chat, '\u274c T\u00e0i kho\u1ea3n VietinBank ch\u01b0a \u0111\u01b0\u1ee3c c\u1ea5u h\u00ecnh h\u1ee3p l\u1ec7. Vui l\u00f2ng li\u00ean h\u1ec7 admin.')
+        send(chat, '\u274c T\u00e0i kho\u1ea3n TPBank ch\u01b0a \u0111\u01b0\u1ee3c c\u1ea5u h\u00ecnh h\u1ee3p l\u1ec7. Vui l\u00f2ng li\u00ean h\u1ec7 admin.')
         return
     with db() as c:
         cur = c.execute('INSERT INTO deposits(user_id,amount,status,created_at) VALUES (?,?,?,?)',
