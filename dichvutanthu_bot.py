@@ -1097,7 +1097,7 @@ MAX_DEPOSIT = 1000000000  # Safeguard against accidental unrealistic amounts.
 
 
 def deposit_info(chat, uid):
-    send(chat, '\U0001f451 \u2501\u2501 N\u1ea0P TI\u1ec0N GOLD VIP \u2501\u2501 \U0001f451\n\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\n\U0001f3e6 Ng\u00e2n h\u00e0ng: VietinBank\n\U0001f4b3 S\u1ed1 t\u00e0i kho\u1ea3n: ' + BANK_ACCOUNT + '\n\U0001f464 Ch\u1ee7 t\u00e0i kho\u1ea3n: ' + BANK_OWNER + '\n\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\n\U0001f4b0 Nh\u1eadp s\u1ed1 ti\u1ec1n t\u1eeb 20.000\u0111 \u0111\u1ec3 nh\u1eadn m\u00e3 QR c\u00f3 s\u1eb5n s\u1ed1 ti\u1ec1n v\u00e0 n\u1ed9i dung chuy\u1ec3n kho\u1ea3n.\n\u2705 SePay s\u1ebd t\u1ef1 \u0111\u1ed9ng ki\u1ec3m tra giao d\u1ecbch v\u00e0 c\u1ed9ng ti\u1ec1n v\u00e0o v\u00ed.', [
+    send(chat, '\U0001f451 \u2501\u2501 N\u1ea0P TI\u1ec0N GOLD VIP \u2501\u2501 \U0001f451\n\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\n\U0001f3e6 Ng\u00e2n h\u00e0ng: TPBANK\n\U0001f4b3 S\u1ed1 t\u00e0i kho\u1ea3n: ' + BANK_ACCOUNT + '\n\U0001f464 Ch\u1ee7 t\u00e0i kho\u1ea3n: ' + BANK_OWNER + '\n\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\n\U0001f4b0 Nh\u1eadp s\u1ed1 ti\u1ec1n t\u1eeb 20.000\u0111 \u0111\u1ec3 nh\u1eadn m\u00e3 QR c\u00f3 s\u1eb5n s\u1ed1 ti\u1ec1n v\u00e0 n\u1ed9i dung chuy\u1ec3n kho\u1ea3n.\n\u2705 SePay s\u1ebd t\u1ef1 \u0111\u1ed9ng ki\u1ec3m tra giao d\u1ecbch v\u00e0 c\u1ed9ng ti\u1ec1n v\u00e0o v\u00ed.', [
         [{'text': '\U0001f4b0 Nh\u1eadp s\u1ed1 ti\u1ec1n n\u1ea1p', 'callback_data': 'deposit_custom'}],
         [{'text': '\U0001f3e0 Menu', 'callback_data': 'menu'}]
     ])
@@ -1261,7 +1261,7 @@ def submit_deposit(chat, uid, amount):
         send(chat, f'\u23f3 Y\u00eau c\u1ea7u #{dep_id} c\u00f9ng s\u1ed1 ti\u1ec1n \u0111ang ch\u1edd x\u1eed l\u00fd. Kh\u00f4ng c\u1ea7n g\u1eedi l\u1ea1i.')
         return
     send(chat, f'\u23f3 \u0110\u00e3 g\u1eedi y\u00eau c\u1ea7u n\u1ea1p #{dep_id} ({amount:,}\u0111). Vui l\u00f2ng ch\u1edd ch\u1ee7 shop ki\u1ec3m tra giao d\u1ecbch VCB.')
-    send(ADMIN_ID, f'\U0001f514 Y\u00caU C\u1ea6U N\u1ea0P TI\u1ec0N #{dep_id}\nKh\u00e1ch ID: {uid}\nS\u1ed1 ti\u1ec1n kh\u00e1ch khai b\u00e1o: {amount:,}\u0111\nN\u1ed9i dung chuy\u1ec3n kho\u1ea3n: NAP {uid}\n\n\u26a0\ufe0f M\u1edf \u1ee9ng d\u1ee5ng VietinBank, ki\u1ec3m tra \u0111\u00fang s\u1ed1 ti\u1ec1n, n\u1ed9i dung v\u00e0 giao d\u1ecbch ch\u01b0a t\u1eebng \u0111\u01b0\u1ee3c duy\u1ec7t. Ch\u1ec9 sau \u0111\u00f3 m\u1edbi b\u1ea5m Duy\u1ec7t.', [
+    send(ADMIN_ID, f'\U0001f514 Y\u00caU C\u1ea6U N\u1ea0P TI\u1ec0N #{dep_id}\nKh\u00e1ch ID: {uid}\nS\u1ed1 ti\u1ec1n kh\u00e1ch khai b\u00e1o: {amount:,}\u0111\nN\u1ed9i dung chuy\u1ec3n kho\u1ea3n: NAP {uid}\n\n\u26a0\ufe0f M\u1edf \u1ee9ng d\u1ee5ng TPbank, ki\u1ec3m tra \u0111\u00fang s\u1ed1 ti\u1ec1n, n\u1ed9i dung v\u00e0 giao d\u1ecbch ch\u01b0a t\u1eebng \u0111\u01b0\u1ee3c duy\u1ec7t. Ch\u1ec9 sau \u0111\u00f3 m\u1edbi b\u1ea5m Duy\u1ec7t.', [
         [{'text': '\u2705 Duy\u1ec7t', 'callback_data': f'approve_{dep_id}'}, {'text': '\u274c T\u1eeb ch\u1ed1i', 'callback_data': f'reject_{dep_id}'}]
     ])
 
@@ -1813,7 +1813,7 @@ def receive_sepay():
         return jsonify(success=True), 201
     if str(event.get('accountNumber', '')).strip() != BANK_ACCOUNT.strip():
         return jsonify(success=False), 400
-    if str(event.get('gateway', '')).strip().lower().replace(' ', '') not in ('vietinbank', 'ctg', 'icb'):
+    if str(event.get('gateway', '')).strip().lower().replace(' ', '') not in ('TPbank', 'ctg', 'icb'):
         return jsonify(success=False), 400
     try:
         amount = int(event['transferAmount'])
