@@ -1803,9 +1803,16 @@ def handle(chat, uid, text, message=None):
 @WEBHOOK_APP.post('/webhook/sepay')
 def receive_sepay():
     key = SEPAY_WEBHOOK_KEY
-    auth = request.headers.get('Authorization', '')
-    if not key or not hmac.compare_digest(auth, 'Apikey ' + key):
-        return jsonify(success=False), 401
+auth = request.headers.get('Authorization', '')
+
+print("SEPAY AUTH DEBUG:", {
+    "key_loaded": bool(key),
+    "auth_header_present": bool(auth),
+    "auth_matches": bool(key) and hmac.compare_digest(auth, 'Apikey ' + key)
+}, flush=True)
+
+if not key or not hmac.compare_digest(auth, 'Apikey ' + key):
+    return jsonify(success=False), 401
     event = request.get_json(silent=True)
     if not isinstance(event, dict):
         return jsonify(success=False), 400
