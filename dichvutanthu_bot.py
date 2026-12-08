@@ -1118,7 +1118,7 @@ def create_payment_qr(chat, uid, amount):
         memo = 'NAP' + secrets.token_hex(6).upper()
         transfer_memo = 'SEVQR ' + memo
         c.execute('INSERT INTO sepay_deposit_codes(deposit_id,code) VALUES (?,?)', (dep_id, memo))
-    qr_url = 'https://img.vietqr.io/image/970415-' + BANK_ACCOUNT + '-compact2.svg?' + urlencode({
+    qr_url = 'https://img.vietqr.io/image/970423-' + BANK_ACCOUNT + '-compact2.svg?' + urlencode({
         'amount': amount,
         'addInfo': transfer_memo,
         'accountName': BANK_OWNER,
@@ -1813,7 +1813,7 @@ def receive_sepay():
         return jsonify(success=True), 201
     if str(event.get('accountNumber', '')).strip() != BANK_ACCOUNT.strip():
         return jsonify(success=False), 400
-    if str(event.get('gateway', '')).strip().lower().replace(' ', '') not in ('TPbank', 'ctg', 'icb'):
+    if str(event.get('gateway', '')).strip().lower().replace(' ', '') not in ('tpbank', 'tpb', 'icb'):
         return jsonify(success=False), 400
     try:
         amount = int(event['transferAmount'])
