@@ -1,3 +1,0 @@
-[deploy]
-startCommand = "python vanbankbaogame_bot.py"
-restartPolicyType = "ON_FAILURE"
